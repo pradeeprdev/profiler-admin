@@ -50,6 +50,13 @@ const ADMIN_NAV: AdminNavConfig[] = [
     action: PermissionAction.READ,
   },
   {
+    href: '/templates',
+    label: 'Portfolio Templates',
+    permission: AdminPermission.PORTFOLIO_TEMPLATES_READ,
+    module: PermissionModule.PORTFOLIO_TEMPLATES,
+    action: PermissionAction.READ,
+  },
+  {
     href: '/resumes',
     label: 'Resume Analytics',
     permission: AdminPermission.RESUMES_ANALYTICS_READ,
