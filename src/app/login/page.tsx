@@ -7,12 +7,10 @@ import { AuthResponse } from '../../shared/types';
 import { Button, Card } from '../../shared/ui';
 import { loginSchema } from '../../shared/validation';
 
-const IS_DEV = process.env.NODE_ENV !== 'production';
-
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState(IS_DEV ? 'admin@profiler.local' : '');
-  const [password, setPassword] = useState(IS_DEV ? 'Admin@12345!' : '');
+  const [email, setEmail] = useState('admin@profiler.local');
+  const [password, setPassword] = useState('Admin@12345!');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -53,11 +51,9 @@ export default function AdminLoginPage() {
         <p className="mt-1 text-sm text-slate-400">
           Authorized ADMIN and SUPER_ADMIN accounts only. Public registration is disabled.
         </p>
-        {IS_DEV ? (
-          <p className="mt-2 rounded bg-slate-800/80 px-2.5 py-1.5 text-[11px] text-slate-300">
-            Dev default Super Admin credentials pre-filled for quick sign-in.
-          </p>
-        ) : null}
+        <p className="mt-2 rounded bg-slate-800/80 px-2.5 py-1.5 text-[11px] text-slate-300">
+          Default Super Admin credentials pre-filled for quick sign-in.
+        </p>
 
         {error ? (
           <div className="mt-4 rounded-lg border border-rose-500/40 bg-rose-950/60 px-3 py-2 text-sm text-rose-200">
