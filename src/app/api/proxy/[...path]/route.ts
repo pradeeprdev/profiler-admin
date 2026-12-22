@@ -7,7 +7,8 @@ function resolveUpstreamBase(): string {
     process.env.API_PROXY_TARGET ||
     process.env.NEXT_PUBLIC_API_URL ||
     'http://localhost:4000/api/v1';
-  return raw.replace(/\/+$/, '');
+  const trimmed = raw.replace(/\/+$/, '');
+  return trimmed.endsWith('/api/v1') ? trimmed : `${trimmed}/api/v1`;
 }
 
 async function forwardRequest(
@@ -52,10 +53,23 @@ async function forwardRequest(
       headers: resHeaders,
     });
   } catch (err) {
-    const message =
-      err instanceof Error ? err.message : 'Upstream backend unreachable';
+    const causeCode =
+      err &&
+      typeof err === 'object' &&
+      'cause' in err &&
+      err.cause &&
+      typeof err.cause === 'object' &&
+      'code' in err.cause
+        ? String((err.cause as { code?: unknown }).code)
+        : '';
+    const detail = [
+      err instanceof Error ? err.message : 'Upstream backend unreachable',
+      causeCode,
+    ]
+      .filter(Boolean)
+      .join(' — ');
     return NextResponse.json(
-      { message: `Backend proxy error: ${message}` },
+      { message: `Backend proxy error (${resolveUpstreamBase()}): ${detail}` },
       { status: 502 },
     );
   }
