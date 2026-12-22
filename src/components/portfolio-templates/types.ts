@@ -152,6 +152,217 @@ export function buildSampleRenderModel(
     isVisible: s.enabledByDefault,
   }));
 
+  if (version.layoutKey === 'chartered-accountant') {
+    return {
+      title: `${templateName} Preview`,
+      slug: 'preview-ca',
+      fullName: 'CA Rohan Deshmukh, FCA',
+      professionalTitle: 'Managing Partner · Statutory Audit, Tax Counsel & CFO Advisory',
+      shortIntro:
+        'Fellow Chartered Accountant with 12+ years advising growth-stage enterprises, listed subsidiaries, and cross-border founders on Ind AS reporting, GST structuring, and transaction due diligence.',
+      aboutMe:
+        'Registered with the Institute of Chartered Accountants of India (ICAI) and certified in IFRS and Information Systems Audit (DISA). My practice partners with boards and promoters to build audit-ready financial governance, optimize direct and indirect tax positions, and lead M&A diligence.',
+      profilePhotoUrl: null,
+      coverImageUrl: null,
+      location: 'Mumbai · Bengaluru · Global Remote',
+      email: 'office@deshmukhca.in',
+      phone: '+91 22 4000 8120',
+      showEmail: true,
+      showPhone: true,
+      socialLinks: {
+        linkedin: 'https://linkedin.com',
+        website: 'https://profiler.app',
+      },
+      resumeDocumentUrl: '#resume-preview',
+      extraSections: {
+        achievements: [
+          {
+            id: 'ca-ach-1',
+            title: 'Zero Material Audit Qualifications',
+            subtitle: 'Listed & Venture-Backed Clients',
+            description: 'Sustained unqualified statutory audit opinions across 35+ corporate groups.',
+            date: '2025',
+          },
+          {
+            id: 'ca-ach-2',
+            title: '₹420 Cr+ M&A Diligence Closed',
+            subtitle: 'Buy-Side & Sell-Side Mandates',
+            description: 'Led financial and tax due diligence across SaaS, manufacturing, and healthcare deals.',
+            date: '2024',
+          },
+        ],
+        awards: [
+          {
+            id: 'ca-aw-1',
+            title: 'ICAI Peer Reviewed Practice Unit',
+            subtitle: 'Assurance & Quality Board',
+            date: '2025',
+          },
+        ],
+        testimonials: [
+          {
+            id: 'ca-t-1',
+            quote:
+              'Rohan brought institutional discipline to our Ind AS transition and Series B diligence in under six weeks.',
+            author: 'Ananya Kulkarni',
+            role: 'Chief Financial Officer, FinBridge India',
+          },
+          {
+            id: 'ca-t-2',
+            quote:
+              'Clear, defensible tax structuring and zero surprises during statutory audit closure.',
+            author: 'Vikramaditya Rao',
+            role: 'Audit Committee Chair, Meridian Precision Ltd.',
+          },
+        ],
+        services: [
+          {
+            id: 'ca-srv-1',
+            title: 'Statutory & Internal Audit',
+            description: 'Companies Act statutory audits, IFC/ICFR controls testing, and peer-reviewed assurance reporting.',
+            rate: 'Assurance',
+          },
+          {
+            id: 'ca-srv-2',
+            title: 'Direct Tax, GST & Transfer Pricing',
+            description: 'Corporate tax structuring, GST litigation defense, and OECD/Indian transfer pricing documentation.',
+            rate: 'Tax Counsel',
+          },
+          {
+            id: 'ca-srv-3',
+            title: 'Virtual CFO & Transaction Advisory',
+            description: 'MIS board packs, FEMA compliance, IBBI valuation coordination, and investor due diligence readiness.',
+            rate: 'Retainer',
+          },
+        ],
+      },
+      layoutKey: version.layoutKey,
+      theme: version.themeConfigJson,
+      sections,
+      projects: [
+        {
+          id: 'ca-proj-1',
+          title: 'Cross-Border SaaS Group Restructuring & Transfer Pricing',
+          description:
+            'Designed US-India intercompany cost-plus and IP licensing model with APAs and FEMA ODI filings prior to Series B.',
+          coverImageUrl: null,
+          galleryImages: [],
+          technologies: ['Transfer Pricing', 'FEMA', 'DTAA', 'Valuation'],
+          liveUrl: 'https://example.com',
+          githubUrl: null,
+          role: 'Lead Tax Advisor',
+          isFeatured: true,
+          sortOrder: 0,
+        },
+        {
+          id: 'ca-proj-2',
+          title: 'Ind AS Transition & Automated Consolidation Framework',
+          description:
+            'Migrated a 9-entity manufacturing group from IGAAP to Ind AS with lease accounting (Ind AS 116) and monthly close automation.',
+          coverImageUrl: null,
+          galleryImages: [],
+          technologies: ['Ind AS 116', 'Statutory Audit', 'ICFR', 'Consolidation'],
+          liveUrl: 'https://example.com',
+          githubUrl: null,
+          role: 'Engagement Partner',
+          isFeatured: true,
+          sortOrder: 1,
+        },
+      ],
+      experiences: [
+        {
+          id: 'ca-exp-1',
+          company: 'Deshmukh & Associates, Chartered Accountants',
+          designation: 'Managing Partner (Audit & Tax)',
+          employmentType: 'Practice',
+          startDate: '2019',
+          endDate: null,
+          isCurrent: true,
+          description:
+            'Leading a 28-member assurance, indirect tax, and virtual CFO practice serving mid-market corporates and VC-backed startups.',
+          sortOrder: 0,
+        },
+        {
+          id: 'ca-exp-2',
+          company: 'B S R & Co. LLP (Big Four Network)',
+          designation: 'Manager — Assurance & Risk Advisory',
+          employmentType: 'Full-time',
+          startDate: '2014',
+          endDate: '2019',
+          isCurrent: false,
+          description:
+            'Managed statutory audits and IFRS reporting engagements for listed financial services and technology clients.',
+          sortOrder: 1,
+        },
+      ],
+      educations: [
+        {
+          id: 'ca-edu-1',
+          institution: 'Institute of Chartered Accountants of India (ICAI)',
+          degree: 'Fellow Chartered Accountant (FCA)',
+          fieldOfStudy: 'Accounting, Audit, Taxation & Corporate Law',
+          duration: '2010 – 2014',
+          description: 'All-India Rank holder in CA Final; Fellow Member since 2019.',
+          sortOrder: 0,
+        },
+        {
+          id: 'ca-edu-2',
+          institution: 'University of Mumbai',
+          degree: 'Bachelor of Commerce (Honours)',
+          fieldOfStudy: 'Financial Accounting & Auditing',
+          duration: '2009 – 2012',
+          description: 'First Class with Distinction.',
+          sortOrder: 1,
+        },
+      ],
+      skills: [
+        { id: 'ca-sk-1', name: 'Statutory Audit & ICFR', category: 'Assurance', proficiency: 98, displayStyle: 'bar', sortOrder: 0 },
+        { id: 'ca-sk-2', name: 'Ind AS & IFRS Reporting', category: 'Standards', proficiency: 95, displayStyle: 'bar', sortOrder: 1 },
+        { id: 'ca-sk-3', name: 'Direct Tax & Transfer Pricing', category: 'Taxation', proficiency: 94, displayStyle: 'bar', sortOrder: 2 },
+        { id: 'ca-sk-4', name: 'GST Advisory & Litigation', category: 'Indirect Tax', proficiency: 92, displayStyle: 'bar', sortOrder: 3 },
+        { id: 'ca-sk-5', name: 'M&A Due Diligence & FEMA', category: 'Transactions', proficiency: 90, displayStyle: 'bar', sortOrder: 4 },
+        { id: 'ca-sk-6', name: 'Virtual CFO & Board MIS', category: 'Advisory', proficiency: 94, displayStyle: 'bar', sortOrder: 5 },
+      ],
+      certifications: [
+        {
+          id: 'ca-cert-1',
+          name: 'Fellow Chartered Accountant (FCA)',
+          issuer: 'ICAI · Membership No. 158420',
+          issuedDate: '2019',
+          credentialUrl: 'https://www.icai.org',
+          sortOrder: 0,
+        },
+        {
+          id: 'ca-cert-2',
+          name: 'Diploma in Information Systems Audit (DISA)',
+          issuer: 'ICAI',
+          issuedDate: '2020',
+          credentialUrl: 'https://www.icai.org',
+          sortOrder: 1,
+        },
+        {
+          id: 'ca-cert-3',
+          name: 'Registered Valuer — Securities & Financial Assets',
+          issuer: 'IBBI',
+          issuedDate: '2022',
+          credentialUrl: 'https://ibbi.gov.in',
+          sortOrder: 2,
+        },
+      ],
+      publications: [
+        {
+          id: 'ca-pub-1',
+          title: 'Finance Act Amendments: Practical Playbook for Cross-Border Founders',
+          publisher: 'Deshmukh Advisory Tax Bulletin',
+          publishedDate: '2025',
+          url: 'https://example.com',
+          summary: 'Analysis of withholding tax updates, ESOP taxation, and angel tax compliance.',
+          sortOrder: 0,
+        },
+      ],
+    };
+  }
+
   return {
     title: `${templateName} Preview`,
     slug: 'preview',

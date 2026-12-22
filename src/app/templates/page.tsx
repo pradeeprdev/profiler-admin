@@ -32,6 +32,7 @@ const LAYOUT_KEYS: Array<{ value: PortfolioLayoutKey; label: string }> = [
   { value: 'bento-portfolio', label: 'Bento Portfolio' },
   { value: 'personal-brand', label: 'Personal Brand' },
   { value: 'academic-fresher', label: 'Academic / Fresher' },
+  { value: 'chartered-accountant', label: 'Chartered Accountant (CA)' },
 ];
 
 const DEFAULT_THEME: TemplateThemeConfig = {

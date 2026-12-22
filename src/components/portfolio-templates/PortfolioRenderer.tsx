@@ -1,6 +1,7 @@
 import React from 'react';
 import { AcademicFresherTemplate } from './AcademicFresherTemplate';
 import { BentoPortfolioTemplate } from './BentoPortfolioTemplate';
+import { CharteredAccountantTemplate } from './CharteredAccountantTemplate';
 import { CreativeStudioTemplate } from './CreativeStudioTemplate';
 import { DarkPremiumTemplate } from './DarkPremiumTemplate';
 import { EditorialMinimalTemplate } from './EditorialMinimalTemplate';
@@ -27,6 +28,8 @@ export function PortfolioRenderer({ model }: { model: PortfolioRenderModel }) {
       return <PersonalBrandTemplate model={model} />;
     case 'academic-fresher':
       return <AcademicFresherTemplate model={model} />;
+    case 'chartered-accountant':
+      return <CharteredAccountantTemplate model={model} />;
     default:
       return <EditorialMinimalTemplate model={model} />;
   }
