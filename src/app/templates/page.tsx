@@ -22,6 +22,7 @@ import {
   TemplateStatus,
   TemplateThemeConfig,
 } from '../../shared/types';
+import { CardGridSkeleton } from '../../shared/ui';
 
 const LAYOUT_KEYS: Array<{ value: PortfolioLayoutKey; label: string }> = [
   { value: 'editorial-minimal', label: 'Editorial Minimal' },
@@ -360,9 +361,7 @@ function AdminTemplatesWorkspace() {
 
       {/* Template Grid */}
       {loading ? (
-        <div className="p-8 text-center text-xs text-slate-500">
-          Loading portfolio templates...
-        </div>
+        <CardGridSkeleton count={6} columns={3} />
       ) : templates.length === 0 ? (
         <div className="p-8 text-center text-xs text-slate-500">
           No templates found.

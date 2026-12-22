@@ -17,7 +17,7 @@ import {
   PermissionModule,
   Role,
 } from '../shared/types';
-import { Card } from '../shared/ui';
+import { Card, PageLoader } from '../shared/ui';
 
 export function AdminAuthGuard({
   requiredPermission,
@@ -78,11 +78,7 @@ export function AdminAuthGuard({
   ]);
 
   if (!admin) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-sm text-slate-300">
-        Verifying administrator clearance...
-      </div>
-    );
+    return <PageLoader label="Verifying administrator clearance..." darkOnly />;
   }
 
   if (forbidden) {

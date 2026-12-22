@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 import { adminFetch, setAdminSession } from '../../lib/admin-api';
 import { AuthResponse } from '../../shared/types';
+import { Spinner } from '../../shared/ui';
 import { loginSchema } from '../../shared/validation';
 
 const DEFAULT_ADMIN_EMAIL = 'admin@profiler.local';
@@ -193,7 +194,13 @@ export default function AdminLoginPage() {
               disabled={loading}
               className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 hover:from-indigo-500 hover:to-indigo-400 transition-all disabled:opacity-50"
             >
-              {loading ? 'Authenticating...' : 'Sign in to Admin Console'}
+              {loading ? (
+                <span className="inline-flex items-center justify-center gap-2">
+                  <Spinner size="sm" /> Authenticating...
+                </span>
+              ) : (
+                'Sign in to Admin Console'
+              )}
             </button>
           </form>
 

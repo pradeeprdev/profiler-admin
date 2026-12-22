@@ -16,6 +16,7 @@ import {
   UserInvitationSummary,
   UserSummary,
 } from '../../shared/types';
+import { TableSkeleton } from '../../shared/ui';
 import { adminUpdateUserSchema, inviteUserSchema } from '../../shared/validation';
 
 interface UserDetailResponse extends UserSummary {
@@ -307,9 +308,7 @@ function UsersDirectoryContent({ currentRole }: { currentRole: Role }) {
       {/* Users Table */}
       <div className="rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
         {loading ? (
-          <div className="p-8 text-center text-xs text-slate-500">
-            Loading users...
-          </div>
+          <TableSkeleton rows={6} columns={6} />
         ) : users.length === 0 ? (
           <div className="p-8 text-center text-xs text-slate-500">
             No users match the current filters.

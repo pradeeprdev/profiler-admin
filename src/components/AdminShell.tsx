@@ -168,7 +168,12 @@ export function AdminShell({
           })}
         </nav>
 
-        <div className="mt-auto hidden md:block px-2 pt-4 border-t border-slate-800">
+        <div
+          className={cn(
+            'mt-auto px-2 pt-4 border-t border-slate-800',
+            mobileOpen ? 'block' : 'hidden md:block',
+          )}
+        >
           <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
             Theme
           </div>
@@ -193,26 +198,28 @@ export function AdminShell({
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 border-b border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 px-6 flex items-center justify-between">
-          <span className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+        <header className="h-14 border-b border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 px-4 sm:px-6 flex items-center justify-between gap-2">
+          <span className="hidden sm:inline text-xs font-medium text-slate-500 dark:text-zinc-400 truncate">
             Platform Governance Console
           </span>
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-medium">{admin.fullName}</span>
-            <span className="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+          <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+            <span className="text-xs font-medium truncate max-w-[120px] sm:max-w-none">
+              {admin.fullName}
+            </span>
+            <span className="hidden sm:inline-block rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
               {admin.customRoleName || admin.role}
             </span>
             <button
               type="button"
               onClick={handleLogout}
-              className="rounded-md border border-slate-200 dark:border-zinc-700 px-2.5 py-1 text-xs font-medium hover:bg-slate-100 dark:hover:bg-zinc-800"
+              className="rounded-md border border-slate-200 dark:border-zinc-700 px-2.5 py-1 text-xs font-medium hover:bg-slate-100 dark:hover:bg-zinc-800 shrink-0"
             >
               Sign out
             </button>
           </div>
         </header>
 
-        <main className="flex-1 p-6 max-w-6xl w-full mx-auto">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">{children}</main>
       </div>
     </div>
   );

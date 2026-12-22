@@ -13,6 +13,7 @@ import {
   Role,
   RoleDefinitionSummary,
 } from '../../shared/types';
+import { CardGridSkeleton } from '../../shared/ui';
 import { createRoleSchema } from '../../shared/validation';
 
 const MODULES = Object.values(PermissionModule);
@@ -239,7 +240,7 @@ function RolesManager({ currentRole }: { currentRole: Role }) {
       ) : null}
 
       {loading ? (
-        <p className="text-xs text-slate-500">Loading roles...</p>
+        <CardGridSkeleton count={4} columns={2} />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {roles.map((r) => (

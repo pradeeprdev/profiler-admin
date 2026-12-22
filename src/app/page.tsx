@@ -17,6 +17,7 @@ import {
   Role,
   TemplateStatus,
 } from '../shared/types';
+import { Skeleton, Spinner, TableSkeleton } from '../shared/ui';
 
 interface ReportItem {
   id: string;
@@ -192,7 +193,13 @@ function AdminDashboardContent({ admin }: { admin: AuthenticatedUser }) {
             disabled={loading}
             className="rounded-lg border border-slate-300 dark:border-zinc-700 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:hover:bg-zinc-800 disabled:opacity-50"
           >
-            {loading ? 'Refreshing...' : 'Refresh Metrics'}
+            {loading ? (
+              <span className="inline-flex items-center gap-1.5">
+                <Spinner size="sm" /> Refreshing...
+              </span>
+            ) : (
+              'Refresh Metrics'
+            )}
           </button>
           {quickLinks.slice(0, 3).map((link) => (
             <Link
@@ -233,7 +240,11 @@ function AdminDashboardContent({ admin }: { admin: AuthenticatedUser }) {
             />
           </div>
           <p className="text-xs text-slate-500">
-            {metrics ? `${metrics.activeUsers} active accounts` : 'Loading...'}
+            {metrics ? (
+              `${metrics.activeUsers} active accounts`
+            ) : (
+              <Skeleton className="h-3 w-28" />
+            )}
           </p>
         </div>
 
@@ -295,11 +306,13 @@ function AdminDashboardContent({ admin }: { admin: AuthenticatedUser }) {
           <p className="text-2xl font-bold">
             {metrics ? metrics.totalPosts : '—'}
           </p>
-          <p className="text-xs text-slate-500">
-            {metrics
-              ? `${metrics.engagementMetrics.totalConnections} connections · ${engagementTotal} interactions`
-              : 'Loading...'}
-          </p>
+          <div className="text-xs text-slate-500">
+            {metrics ? (
+              `${metrics.engagementMetrics.totalConnections} connections · ${engagementTotal} interactions`
+            ) : (
+              <Skeleton className="h-3 w-36" />
+            )}
+          </div>
           {canReadSocial ? (
             <p
               className={`text-[11px] font-medium ${
@@ -452,7 +465,7 @@ function AdminDashboardContent({ admin }: { admin: AuthenticatedUser }) {
         </div>
 
         {!metrics ? (
-          <p className="text-xs text-slate-500">Loading audit logs...</p>
+          <TableSkeleton rows={5} columns={5} />
         ) : filteredAudit.length === 0 ? (
           <p className="text-xs text-slate-500">
             No matching audit events found.

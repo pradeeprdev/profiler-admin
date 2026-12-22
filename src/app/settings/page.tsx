@@ -5,7 +5,7 @@ import { AdminAuthGuard } from '../../components/AdminAuthGuard';
 import { AdminShell } from '../../components/AdminShell';
 import { adminFetch, hasAdminPermission } from '../../lib/admin-api';
 import { AdminPermission, AuthenticatedUser } from '../../shared/types';
-import { Button, Card } from '../../shared/ui';
+import { Button, Card, TableSkeleton } from '../../shared/ui';
 
 interface ResumeTemplateItem {
   id: string;
@@ -100,7 +100,7 @@ function AdminSettingsWorkspace({ admin }: { admin: AuthenticatedUser }) {
           Resume Templates
         </h2>
         {loading ? (
-          <p className="text-xs text-slate-500">Loading resume templates...</p>
+          <TableSkeleton rows={5} columns={4} />
         ) : (
           <div className="divide-y divide-slate-200 dark:divide-zinc-800">
             {templates.map((tpl) => (
