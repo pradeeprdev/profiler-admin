@@ -9,8 +9,19 @@ import {
   Role,
 } from '../shared/types';
 
-const API_BASE =
+const RAW_API_BASE =
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+
+function getApiBase(): string {
+  if (
+    typeof window !== 'undefined' &&
+    window.location.protocol === 'https:' &&
+    RAW_API_BASE.startsWith('http://')
+  ) {
+    return '/api/proxy';
+  }
+  return RAW_API_BASE;
+}
 const STORAGE_KEY = 'profiler_admin_session';
 
 export function getAdminSession(): AuthResponse | null {
@@ -82,13 +93,14 @@ export async function adminFetch<T>(
     headers.set('Authorization', `Bearer ${session.tokens.accessToken}`);
   }
 
-  let res = await fetch(`${API_BASE}${path}`, {
+  const apiBase = getApiBase();
+  let res = await fetch(`${apiBase}${path}`, {
     ...options,
     headers,
   });
 
   if (res.status === 401 && session?.tokens.refreshToken && !path.startsWith('/auth/')) {
-    const refreshRes = await fetch(`${API_BASE}/auth/refresh`, {
+    const refreshRes = await fetch(`${apiBase}/auth/refresh`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ refreshToken: session.tokens.refreshToken }),
@@ -97,7 +109,7 @@ export async function adminFetch<T>(
       const nextSession = (await refreshRes.json()) as AuthResponse;
       setAdminSession(nextSession);
       headers.set('Authorization', `Bearer ${nextSession.tokens.accessToken}`);
-      res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+      res = await fetch(`${apiBase}${path}`, { ...options, headers });
     }
   }
 
