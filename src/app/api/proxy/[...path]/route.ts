@@ -20,16 +20,19 @@ async function forwardRequest(
     return NextResponse.json({ message: 'Invalid proxy path' }, { status: 400 });
   }
 
+  const startMs = performance.now();
   const upstreamUrl = `${resolveUpstreamBase()}/${path.join('/')}${req.nextUrl.search}`;
 
   const forwardHeaders = new Headers();
   const auth = req.headers.get('authorization');
   const contentType = req.headers.get('content-type');
   const accept = req.headers.get('accept');
+  const correlationId = req.headers.get('x-correlation-id');
 
   if (auth) forwardHeaders.set('authorization', auth);
   if (contentType) forwardHeaders.set('content-type', contentType);
   if (accept) forwardHeaders.set('accept', accept);
+  if (correlationId) forwardHeaders.set('x-correlation-id', correlationId);
 
   const method = req.method.toUpperCase();
   const hasBody = method !== 'GET' && method !== 'HEAD';
@@ -44,8 +47,19 @@ async function forwardRequest(
     });
 
     const resHeaders = new Headers();
-    const resType = upstream.headers.get('content-type');
-    if (resType) resHeaders.set('content-type', resType);
+    for (const h of [
+      'content-type',
+      'x-correlation-id',
+      'x-response-time-ms',
+      'server-timing',
+    ]) {
+      const val = upstream.headers.get(h);
+      if (val) resHeaders.set(h, val);
+    }
+    resHeaders.set(
+      'x-proxy-duration-ms',
+      (performance.now() - startMs).toFixed(1),
+    );
 
     const payload = await upstream.arrayBuffer();
     return new NextResponse(payload, {

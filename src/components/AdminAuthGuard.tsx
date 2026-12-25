@@ -7,6 +7,8 @@ import {
   clearAdminSession,
   getAdminSession,
   hasAdminPermission,
+  isAdminRecentlyVerified,
+  markAdminVerified,
 } from '../lib/admin-api';
 import {
   AdminPermission,
@@ -63,12 +65,17 @@ export function AdminAuthGuard({
     };
 
     evaluate(session.user);
-    adminFetch<{ user: AuthenticatedUser }>('/auth/me')
-      .then((res) => evaluate(res.user))
-      .catch(() => {
-        clearAdminSession();
-        router.replace('/login');
-      });
+    if (!isAdminRecentlyVerified(60_000)) {
+      adminFetch<{ user: AuthenticatedUser }>('/auth/me')
+        .then((res) => {
+          markAdminVerified();
+          evaluate(res.user);
+        })
+        .catch(() => {
+          clearAdminSession();
+          router.replace('/login');
+        });
+    }
   }, [
     router,
     requiredPermission,

@@ -22,7 +22,17 @@ function getApiBase(): string {
   }
   return RAW_API_BASE;
 }
+
 const STORAGE_KEY = 'profiler_admin_session';
+const VERIFIED_AT_KEY = 'profiler_admin_verified_at';
+let refreshInFlight: Promise<AuthResponse | null> | null = null;
+
+function createCorrelationId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `adm-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
 
 export function getAdminSession(): AuthResponse | null {
   if (typeof window === 'undefined') return null;
@@ -44,6 +54,19 @@ export function getAdminSession(): AuthResponse | null {
   }
 }
 
+export function markAdminVerified(): void {
+  if (typeof window === 'undefined') return;
+  window.sessionStorage.setItem(VERIFIED_AT_KEY, String(Date.now()));
+}
+
+export function isAdminRecentlyVerified(maxAgeMs = 60_000): boolean {
+  if (typeof window === 'undefined') return false;
+  const raw = window.sessionStorage.getItem(VERIFIED_AT_KEY);
+  if (!raw) return false;
+  const ts = Number(raw);
+  return Number.isFinite(ts) && Date.now() - ts < maxAgeMs;
+}
+
 export function setAdminSession(session: AuthResponse): void {
   if (typeof window === 'undefined') return;
   const allowed =
@@ -53,11 +76,13 @@ export function setAdminSession(session: AuthResponse): void {
     throw new Error('Only authorized administrative sessions are permitted');
   }
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+  markAdminVerified();
 }
 
 export function clearAdminSession(): void {
   if (typeof window === 'undefined') return;
   window.localStorage.removeItem(STORAGE_KEY);
+  window.sessionStorage.removeItem(VERIFIED_AT_KEY);
 }
 
 export function hasAdminPermission(
@@ -80,6 +105,38 @@ export function hasAdminPermission(
   return !permission && !module;
 }
 
+async function refreshAdminSingleFlight(
+  apiBase: string,
+  refreshToken: string,
+): Promise<AuthResponse | null> {
+  if (refreshInFlight) {
+    return refreshInFlight;
+  }
+  refreshInFlight = (async () => {
+    try {
+      const refreshRes = await fetch(`${apiBase}/auth/refresh`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-correlation-id': createCorrelationId(),
+        },
+        body: JSON.stringify({ refreshToken }),
+      });
+      if (!refreshRes.ok) {
+        return null;
+      }
+      const nextSession = (await refreshRes.json()) as AuthResponse;
+      setAdminSession(nextSession);
+      return nextSession;
+    } catch {
+      return null;
+    } finally {
+      refreshInFlight = null;
+    }
+  })();
+  return refreshInFlight;
+}
+
 export async function adminFetch<T>(
   path: string,
   options: RequestInit = {},
@@ -92,6 +149,7 @@ export async function adminFetch<T>(
   if (session?.tokens.accessToken) {
     headers.set('Authorization', `Bearer ${session.tokens.accessToken}`);
   }
+  headers.set('x-correlation-id', createCorrelationId());
 
   const apiBase = getApiBase();
   let res = await fetch(`${apiBase}${path}`, {
@@ -100,14 +158,11 @@ export async function adminFetch<T>(
   });
 
   if (res.status === 401 && session?.tokens.refreshToken && !path.startsWith('/auth/')) {
-    const refreshRes = await fetch(`${apiBase}/auth/refresh`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refreshToken: session.tokens.refreshToken }),
-    });
-    if (refreshRes.ok) {
-      const nextSession = (await refreshRes.json()) as AuthResponse;
-      setAdminSession(nextSession);
+    const nextSession = await refreshAdminSingleFlight(
+      apiBase,
+      session.tokens.refreshToken,
+    );
+    if (nextSession) {
       headers.set('Authorization', `Bearer ${nextSession.tokens.accessToken}`);
       res = await fetch(`${apiBase}${path}`, { ...options, headers });
     }
